@@ -16,10 +16,12 @@ from apiserver.apimodels.organization import (
     EntityType,
     PrepareDownloadForGetAllRequest,
     GetProjectWorkloadsRequest,
+    GetStorageStatsRequest,
 )
 from apiserver.bll.model import Metadata
 from apiserver.bll.organization import OrgBLL, Tags
 from apiserver.bll.project import ProjectBLL, ProjectWorkloads
+from apiserver.bll.storage_stats import StorageStats
 from apiserver.config_repo import config
 from apiserver.database.model import User, AttributedDocument, EntityVisibility
 from apiserver.database.model.model import Model
@@ -40,6 +42,7 @@ from apiserver.utilities.parameter_key_escaper import ParameterKeyEscaper
 
 org_bll = OrgBLL()
 project_bll = ProjectBLL()
+storage_stats = StorageStats()
 redis = redman.connection("apiserver")
 conf = config.get("services.organization")
 
@@ -421,4 +424,15 @@ def get_project_workloads(call: APICall, company, request: GetProjectWorkloadsRe
         include_development=request.include_development,
         breakdown_keys=request.breakdown_keys,
         usage_fields=request.usage_fields,
+    )
+
+
+@endpoint("organization.get_storage_stats", request_data_model=GetStorageStatsRequest)
+def get_storage_stats(call: APICall, company, request: GetStorageStatsRequest):
+    call.result.data = storage_stats.get_stats(
+        company,
+        project=request.project,
+        top_entities=request.top_entities,
+        refresh=request.refresh,
+        ids=request.ids,
     )

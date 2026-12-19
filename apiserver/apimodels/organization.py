@@ -2,7 +2,7 @@ from enum import auto
 from typing import Sequence
 
 from jsonmodels import fields, models
-from jsonmodels.validators import Length, Enum
+from jsonmodels.validators import Length, Enum, Max, Min
 
 from apiserver.apimodels import DictField, ActualEnumField, ScalarField
 from apiserver.utilities.stringenum import StringEnum
@@ -87,3 +87,10 @@ class GetProjectWorkloadsRequest(models.Base):
     usage_fields: Sequence[str] = fields.ListField(
         items_types=[str], item_validators=[Enum(*UsageAggFields.values())]
     )
+
+
+class GetStorageStatsRequest(models.Base):
+    project = fields.StringField()
+    top_entities = fields.IntField(default=50, validators=[Min(0), Max(1000)])
+    ids: Sequence[str] = fields.ListField([str], validators=Length(maximum_value=1000))
+    refresh = fields.BoolField(default=False)
