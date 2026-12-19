@@ -19,3 +19,6 @@ dist
 code.tar.gz
 server/schema/services/_cache.json
 server/apierrors/errors/*
+dev/logs
+apiserver/apierrors/errors
+apiserver/schema/services/_cache.json
