@@ -5,7 +5,7 @@ from typing import Sequence
 from apiserver.apierrors.errors import bad_request
 from apiserver.database.utils import partition_tags
 from apiserver.tests.api_client import APIClient, AttrDict
-from apiserver.tests.automated import TestService
+from apiserver.tests.automated import API_URL, TestService
 from apiserver.config_repo import config
 
 log = config.logger(__file__)
@@ -36,7 +36,7 @@ class TestTags(TestService):
 
     def testBackwardsCompatibility(self):
         new_api = self.api
-        self.api = APIClient(base_url="http://localhost:8008/v2.2")
+        self.api = APIClient(base_url=f"{API_URL}/v2.2")
         entity_tags = {
             "model": "archived",
             "project": "public",

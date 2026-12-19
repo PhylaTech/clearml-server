@@ -1,4 +1,5 @@
 import abc
+import os
 import sys
 from datetime import datetime, timezone
 from functools import partial
@@ -19,6 +20,10 @@ class TestServiceInterface(metaclass=abc.ABCMeta):
     @abc.abstractmethod
     def defer(self, func, *args, can_fail=False, **kwargs):
         pass
+
+
+# Server under test, SM_API_URL overrides the default local apiserver
+API_URL = (os.environ.get("SM_API_URL") or "http://localhost:8008").rstrip("/")
 
 
 class TestService(TestCase, TestServiceInterface):
@@ -72,7 +77,7 @@ class TestService(TestCase, TestServiceInterface):
         )
 
     def setUp(self, version="999.0"):
-        self._api = APIClient(base_url=f"http://localhost:8008/v{version}")
+        self._api = APIClient(base_url=f"{API_URL}/v{version}")
         self._deferred = []
         self._version = parse(version)
         header(self.id())

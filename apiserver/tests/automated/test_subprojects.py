@@ -8,7 +8,7 @@ from apiserver.config_repo import config
 from apiserver.database.model import EntityVisibility
 from apiserver.database.utils import id as db_id
 from apiserver.tests.api_client import APIClient
-from apiserver.tests.automated import TestService
+from apiserver.tests.automated import API_URL, TestService
 
 
 class TestSubProjects(TestService):
@@ -211,7 +211,7 @@ class TestSubProjects(TestService):
         user2_client = APIClient(
             api_key=config.get("apiclient.user_auth_only"),
             secret_key=config.get("apiclient.user_auth_only_secret"),
-            base_url=f"http://localhost:8008/v2.13",
+            base_url=f"{API_URL}/v2.13",
         )
 
         basename = "Pr1"

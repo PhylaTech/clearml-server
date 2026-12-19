@@ -5,7 +5,7 @@ from boltons import iterutils
 
 from apiserver.apierrors.errors.bad_request import InvalidTaskStatus
 from apiserver.tests.api_client import APIClient
-from apiserver.tests.automated import TestService
+from apiserver.tests.automated import API_URL, TestService
 
 
 class TestTasksHyperparams(TestService):
@@ -326,7 +326,7 @@ class TestTasksHyperparams(TestService):
         )
         params = self._param_dict_from_list(self._new_params_from_legacy(legacy_params))
 
-        old_api = APIClient(base_url="http://localhost:8008/v2.8")
+        old_api = APIClient(base_url=f"{API_URL}/v2.8")
         task = old_api.tasks.get_all_ex(id=[task_id]).tasks[0]
         self.assertEqual(legacy_params, task.execution.parameters)
         self.assertEqual(legacy_config, task.execution.model_desc)
